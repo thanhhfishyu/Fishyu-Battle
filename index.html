@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fishyu Battle — Giả lập đại chiến khắc hệ</title>
+  <meta name="description" content="Giả lập Kéo Búa Bao và 18 hệ Pokémon tự động: hệ khắc chế hấp thụ hệ bị khắc, chiến đấu tới khi chỉ còn một phe.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✂️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ MÀN THIẾT LẬP ============ -->
+<main id="setup" class="screen">
+  <header class="hero">
+    <div class="hero-icons" aria-hidden="true">✂️ 🪨 📄 🔥 💧 🌿</div>
+    <h1>Fishyu <span>Battle</span></h1>
+    <p>Giả lập đại chiến khắc hệ — hoàn toàn tự động. Phe khắc chế chạm vào phe bị khắc sẽ <b>hấp thụ</b> và biến nó thành đồng minh. Trận chỉ kết thúc khi còn <b>một phe duy nhất</b>.</p>
+  </header>
+
+  <section class="block">
+    <h2><i>1</i> Chọn chế độ</h2>
+    <div class="modes" role="radiogroup">
+      <button class="mode" data-mode="rps" role="radio">
+        <span class="mode-emoji">✂️🪨📄</span>
+        <span class="mode-name">Kéo · Búa · Bao</span>
+        <span class="mode-desc">Kéo ăn Bao, Bao ăn Búa, Búa ăn Kéo</span>
+      </button>
+      <button class="mode" data-mode="poke" role="radio">
+        <span class="mode-emoji">🔥💧🌿⚡</span>
+        <span class="mode-name">18 Hệ Pokémon</span>
+        <span class="mode-desc">Hệ bị khắc chế (siêu hiệu quả ×2) sẽ bị hấp thụ</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <h2><i>2</i> Phe tham chiến</h2>
+      <div class="quick" id="quick">
+        <button data-q="all">Chọn hết</button>
+        <button data-q="none">Bỏ hết</button>
+        <button data-q="rand">🎲 Ngẫu nhiên</button>
+        <select id="randN" aria-label="Số hệ ngẫu nhiên">
+          <option>3</option><option>4</option><option selected>5</option><option>6</option><option>8</option><option>10</option><option>12</option>
+        </select>
+      </div>
+    </div>
+    <div class="row-slider">
+      <label for="allCount">Số unit mỗi phe <small>(áp dụng cho tất cả)</small></label>
+      <input type="range" id="allCount" min="1" max="60" value="17">
+      <output id="allCountOut">17</output>
+    </div>
+    <div class="types" id="types"></div>
+    <p class="hint">Bấm vào thẻ để bật/tắt phe. Dùng nút <b>−</b>/<b>+</b> để chỉnh số unit riêng từng phe. Dòng “Ăn:” cho biết phe đó hấp thụ được phe nào.</p>
+  </section>
+
+  <section class="block">
+    <h2><i>3</i> Tuỳ chỉnh</h2>
+    <div class="opts">
+      <div class="opt">
+        <span class="opt-label">Tốc độ di chuyển</span>
+        <div class="seg" id="speedSeg">
+          <button data-v="18">Rất chậm</button>
+          <button data-v="30">Chậm</button>
+          <button data-v="45">Vừa</button>
+          <button data-v="70">Nhanh</button>
+        </div>
+      </div>
+      <div class="opt">
+        <span class="opt-label">Kích thước unit</span>
+        <div class="seg" id="sizeSeg">
+          <button data-v="10">Nhỏ</button>
+          <button data-v="14">Vừa</button>
+          <button data-v="19">Lớn</button>
+        </div>
+      </div>
+      <div class="opt">
+        <span class="opt-label">Vị trí xuất phát</span>
+        <div class="seg" id="spawnSeg">
+          <button data-v="cluster">Theo cụm</button>
+          <button data-v="random">Rải ngẫu nhiên</button>
+        </div>
+      </div>
+      <div class="opt" id="otOpt">
+        <span class="opt-label">Khi không còn hệ nào khắc nhau</span>
+        <div class="seg" id="otSeg">
+          <button data-v="1">Hiệp phụ</button>
+          <button data-v="0">Dừng (hoà)</button>
+        </div>
+        <small class="opt-note">Hiệp phụ: xét cả kháng &amp; miễn nhiễm (ai gây sát thương lên nhau nhiều hơn thì thắng). Nếu vẫn hoà → đấu tay đôi, phe đông quân hơn nuốt phe ít hơn.</small>
+      </div>
+    </div>
+  </section>
+
+  <div class="startbar">
+    <div class="summary">
+      <div id="summary"></div>
+      <div id="warn" class="warn"></div>
+    </div>
+    <button id="startBtn" class="start">BẮT ĐẦU ▶</button>
+  </div>
+</main>
+
+<!-- ============ MÀN TRẬN ĐẤU ============ -->
+<section id="game" class="screen hidden">
+  <canvas id="cv"></canvas>
+
+  <div class="hud-top">
+    <button id="backBtn" class="hbtn" title="Về màn thiết lập">← <span class="lbl">Thiết lập</span></button>
+    <div class="clock" id="clock">00:00</div>
+    <button id="pauseBtn" class="hbtn" title="Tạm dừng (Space)">⏸</button>
+    <div class="seg small" id="warpSeg" title="Tua nhanh">
+      <button data-v="0.5">½×</button>
+      <button data-v="1">1×</button>
+      <button data-v="2">2×</button>
+      <button data-v="4">4×</button>
+      <button data-v="8">8×</button>
+    </div>
+    <button id="againBtn" class="hbtn" title="Đấu lại (R)">↻ <span class="lbl">Đấu lại</span></button>
+  </div>
+
+  <aside class="pop" id="pop"></aside>
+  <div class="banner hidden" id="banner"></div>
+
+  <div class="zoom">
+    <button id="zIn" title="Phóng to (+)">+</button>
+    <span id="zLbl">100%</span>
+    <button id="zOut" title="Thu nhỏ (−)">−</button>
+    <button id="zFit" title="Vừa màn hình (0)">⤢</button>
+  </div>
+  <div class="tip" id="tip">Lăn chuột / chụm 2 ngón để zoom · kéo để di chuyển · bấm tên phe để soi</div>
+
+  <div class="result hidden" id="result">
+    <div class="result-card">
+      <div class="result-tag" id="resTag">CHIẾN THẮNG</div>
+      <div class="result-hero" id="resHero"></div>
+      <h3 id="resTitle"></h3>
+      <p id="resSub"></p>
+      <canvas id="chart" width="560" height="180"></canvas>
+      <div class="chart-legend" id="legend"></div>
+      <div class="result-btns">
+        <button id="resAgain" class="start">↻ Đấu lại</button>
+        <button id="resBack" class="ghost">Chọn lại phe</button>
+        <button id="resView" class="ghost">Xem sân</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/view.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
