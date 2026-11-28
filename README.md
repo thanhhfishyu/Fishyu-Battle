@@ -24,8 +24,6 @@ Phe khắc chế chạm vào phe bị khắc sẽ **hấp thụ** đối phươn
 
 Không cần cài đặt hay build gì cả. Mở thẳng file `index.html` trong trình duyệt là chạy được.
 
-Muốn đưa lên mạng thì bật **GitHub Pages**: vào *Settings → Pages*, chọn *Deploy from a branch*, nhánh `main`, thư mục `/ (root)`.
-
 ## Cấu trúc
 
 ```
