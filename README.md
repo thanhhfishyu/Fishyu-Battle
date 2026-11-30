@@ -1,5 +1,7 @@
 # Fishyu Battle ✂️🪨📄
 
+Trải nghiệm ngay tại: https://thanhhfishyu.github.io/Fishyu-Battle
+
 Giả lập đại chiến khắc hệ, chạy hoàn toàn tự động trên trình duyệt.
 
 Phe khắc chế chạm vào phe bị khắc sẽ **hấp thụ** đối phương và biến nó thành đồng minh. Trận chỉ kết thúc khi còn **một phe duy nhất**.
